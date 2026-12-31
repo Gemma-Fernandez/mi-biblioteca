@@ -15,3 +15,6 @@ async function request<T>(path: string): Promise<T> {
 export function getBooks() {
   return request<Book[]>("/books");
 }
+export function getBook(id: string) {
+  return request<Book>(`/books/${id}`);
+}
