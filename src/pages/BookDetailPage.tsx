@@ -4,6 +4,7 @@ import ErrorMessage from "../components/ErrorMessage";
 import Loading from "../components/Loading";
 import { getBook } from "../services/api";
 import type { Book } from "../types/book";
+import SafeImage from "../components/SafeImage";
 
 export default function BookDetailPage() {
   const { id = "" } = useParams();
@@ -32,7 +33,7 @@ export default function BookDetailPage() {
     <article>
       <Link to="/libros">← Volver a libros</Link>
       <h1>{book.title}</h1>
-      <img src={book.image} alt={`Portada de ${book.title}`} width="200" />
+      <SafeImage src={book.image} alt={`Portada de ${book.title}`} width={200} />
       <p>Autor: {book.author}</p>
       <p>Publicado: {book.published ?? "Año desconocido"}</p>
       <p>Género: {book.genre}</p>

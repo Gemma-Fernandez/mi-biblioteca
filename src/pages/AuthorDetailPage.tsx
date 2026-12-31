@@ -5,6 +5,7 @@ import Loading from "../components/Loading";
 import { getAuthor } from "../services/api";
 import BookCard from "../components/BookCard";
 import type { AuthorWithBooks } from "../types/author";
+import SafeImage from "../components/SafeImage";
 
 export default function AuthorDetailPage() {
     const [author, setAuthor] = useState<AuthorWithBooks | null>(null);
@@ -33,7 +34,7 @@ export default function AuthorDetailPage() {
         <article>
             <Link to="/autores">← Volver a autores</Link>
             <h1>{author.fullName}</h1>
-            <img src={author.image} alt={`Foto de ${author.fullName}`} width="200" />
+            <SafeImage src={author.image} alt={`Foto de ${author.fullName}`} width={200} />
             <p>{author.location}</p>
             <p>{author.description}</p>
 
