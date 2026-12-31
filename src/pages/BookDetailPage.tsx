@@ -39,7 +39,7 @@ export default function BookDetailPage() {
       <p>Páginas: {book.pages}</p>
       <p>Valoración: {book.rating} / 5</p>
       <p>Resumen: {book.summary}</p>
-     
+
     </article>
   );
 }

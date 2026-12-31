@@ -1,4 +1,5 @@
 import type { Book } from "../types/book";
+import type { Author, AuthorWithBooks } from "../types/author";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -17,4 +18,11 @@ export function getBooks() {
 }
 export function getBook(id: string) {
   return request<Book>(`/books/${id}`);
+}
+export function getAuthors() {
+  return request<Author[]>("/authors");
+}
+
+export function getAuthor(id: string) {
+  return request<AuthorWithBooks>(`/authors/${id}?_embed=books`);
 }
